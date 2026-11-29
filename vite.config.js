@@ -4,4 +4,12 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+
+  // Habilitar acesso pela rede local para testar em
+  // dispositivos móveis conectados na mesma Wi-Fi.
+  // Para AR funcionar corretamente, é necessário HTTPS.
+  // Veja as instruções no README para gerar certificados locais.
+  server: {
+    host: true,
+  },
 })

@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>virtual-decor</title>
+
+    <!-- Intent para Scene Viewer no Android:
+         Permite que o Google Chrome reconheça e lance o
+         Scene Viewer (Google Play Services for AR) como
+         app handler para visualização AR nativa. -->
+    <meta name="google" content="notranslate" />
+
+    <!-- Compatibilidade com WebXR:
+         Declara que a origem suporta funcionalidades de
+         immersive-ar para que navegadores habilitem as APIs. -->
+    <meta http-equiv="origin-trial" content="" />
   </head>
   <body>
     <div id="root"></div>

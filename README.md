@@ -1,6 +1,5 @@
 # VirtualDecor
-O projeto é um sistema interativo de design de interiores, com um catálogo de móveis e objetos 3D em formato GLB que eu peguei no Sketchfab. Na parte de VR, é possível montar uma sala e adicionar os itens como quiser. Já na AR, a ideia é visualizar e testar esses itens no ambiente físico usando a câmera do celular. Porém, essas funcionalidade ainda precisa de ajustes, que é onde estou tendo mais dificuldades, então deem mais atenção a ela.
-
+O projeto é um sistema interativo de design de interiores, com um catálogo de móveis e objetos 3D em formato GLB e USDZ para sistemas ios. Os arquivos foram pegos no Sketchfab em formato GLB, os aquivos usdz foram converitodos a partir dos arquivos GLB original, utilizando um sistema de conversão web. Na parte de VR, é possível montar uma sala 3d e adicionar os itens como quiser. Já na AR, é possível visualizar e testar esses itens no ambiente físico usando a câmera do celular.
 ## Pré-requisitos
 
 - **Node.js 20.19 ou superior** (Eu recomendado 20 LTS ou 22).
@@ -50,7 +49,3 @@ O projeto é um sistema interativo de design de interiores, com um catálogo de 
 
  `npm run lint`: Roda o Oxlint para checar o código 
 
-## Observações 
-
-- Os arquivos `.glb` em `public/models/` são parte do sistema e
-  precisam serão baixados juntos. Sem eles, os itens não aprecem.

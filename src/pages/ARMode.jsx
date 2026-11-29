@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 import furniture from "../data/furniture";
 
@@ -21,6 +21,9 @@ function ARMode({ onNavigate, initialItemId }) {
   const [arMessage, setArMessage] = useState("");
 
   const [viewerLoaded, setViewerLoaded] = useState(false);
+
+  // Novo: rastreia se o AR está disponível (atualizado assincronamente).
+  const [arAvailable, setArAvailable] = useState(false);
 
   const productCategories = [
     "Todos",
@@ -49,12 +52,25 @@ function ARMode({ onNavigate, initialItemId }) {
     const handleLoad = () => {
       setViewerLoaded(true);
       setArMessage("Modelo carregado e pronto para visualização.");
+
+      // Após o carregamento, verificar se AR está disponível.
+      // canActivateAR pode levar um momento para resolver.
+      // Verificamos imediatamente e também após um atraso.
+      if (viewer.canActivateAR) {
+        setArAvailable(true);
+      } else {
+        // Aguardar a resolução assíncrona das capabilities.
+        setTimeout(() => {
+          setArAvailable(!!viewer.canActivateAR);
+        }, 1000);
+      }
     };
 
     const handleError = () => {
       setViewerLoaded(false);
+      setArAvailable(false);
       setArMessage(
-        "Não foi possível carregar o modelo. O Bastos vai resolver"
+        "Não foi possível carregar o modelo 3D. Tente novamente."
       );
     };
 
@@ -66,7 +82,7 @@ function ARMode({ onNavigate, initialItemId }) {
       }
 
       if (status === "object-placed") {
-        setArMessage("Móvel posicionado");
+        setArMessage("Móvel posicionado!");
       }
 
       if (status === "failed") {
@@ -80,19 +96,31 @@ function ARMode({ onNavigate, initialItemId }) {
       }
     };
 
+    // Novo: detectar quando a capacidade de AR muda dinamicamente.
+    const handleARTracking = () => {
+      setArAvailable(!!viewer.canActivateAR);
+    };
+
     viewer.addEventListener("load", handleLoad);
     viewer.addEventListener("error", handleError);
     viewer.addEventListener("ar-status", handleARStatus);
+    viewer.addEventListener("ar-tracking", handleARTracking);
 
     return () => {
       viewer.removeEventListener("load", handleLoad);
       viewer.removeEventListener("error", handleError);
       viewer.removeEventListener("ar-status", handleARStatus);
+      viewer.removeEventListener("ar-tracking", handleARTracking);
     };
   }, [selectedFurniture?.model]);
 
-  // Esta chamada tme que acontecer diretamente no clique que o usuário fezer
-  function testInMyEnvironment() {
+  // Novo: resetar arAvailable quando trocar de modelo.
+  useEffect(() => {
+    setArAvailable(false);
+  }, [selectedId]);
+
+  // Esta chamada tem que acontecer diretamente no clique que o usuário fizer.
+  const testInMyEnvironment = useCallback(() => {
     const viewer = viewerRef.current;
 
     if (!viewer || !viewerLoaded) {
@@ -100,10 +128,25 @@ function ARMode({ onNavigate, initialItemId }) {
       return;
     }
 
+    // Verificação atualizada: checar canActivateAR no momento exato do clique.
     if (!viewer.canActivateAR) {
-      setArMessage(
-        "Este dispositivo ou navegador não disponibiliza AR compatível. Experimente abrir o sistema em um celular compatível."
-      );
+      // Diagnóstico detalhado para ajudar o usuário.
+      const isHTTPS =
+        window.location.protocol === "https:" ||
+        window.location.hostname === "localhost";
+
+      if (!isHTTPS) {
+        setArMessage(
+          "A Realidade Aumentada exige conexão segura (HTTPS). " +
+          "Acesse este site por HTTPS para utilizar o AR."
+        );
+      } else {
+        setArMessage(
+          "Este dispositivo ou navegador não suporta AR. " +
+          "Certifique-se de usar o Google Chrome em um celular Android compatível com ARCore, " +
+          "ou Safari em um iPhone/iPad compatível."
+        );
+      }
       return;
     }
 
@@ -115,7 +158,7 @@ function ARMode({ onNavigate, initialItemId }) {
       if (result && typeof result.catch === "function") {
         result.catch(() => {
           setArMessage(
-            "Não foi possível abrir a câmera. Confira as permissões."
+            "Não foi possível abrir a câmera. Confira as permissões do navegador."
           );
         });
       }
@@ -126,7 +169,7 @@ function ARMode({ onNavigate, initialItemId }) {
         "Ocorreu um erro ao iniciar a experiência AR."
       );
     }
-  }
+  }, [viewerLoaded]);
 
   return (
     <main className="ar-page container">
@@ -171,19 +214,29 @@ function ARMode({ onNavigate, initialItemId }) {
               ref={viewerRef}
               className="ar-model-viewer"
               src={selectedFurniture.model}
+              ios-src={selectedFurniture.iosSrc}
               alt={selectedFurniture.name}
-              ar=""
+              ar
               ar-modes="webxr scene-viewer quick-look"
               ar-placement="floor"
               ar-scale="auto"
-              camera-controls=""
-              auto-rotate=""
+              xr-environment
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate
               shadow-intensity="1.2"
               exposure="1"
               environment-image="neutral"
               interaction-prompt="auto"
               loading="eager"
-            />
+            >
+              {/* Slot do botão AR padrão — oculto via CSS,
+                  mas necessário para que o model-viewer registre
+                  corretamente o pipeline de AR internamente. */}
+              <button slot="ar-button" style={{ display: "none" }}>
+                Ativar AR
+              </button>
+            </model-viewer>
           ) : (
             <div className="ar-empty">
               <span className="ar-empty-icon">＋</span>
