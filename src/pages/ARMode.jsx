@@ -6,7 +6,7 @@ import furniture from "../data/furniture";
 import "./ARMode.css";
 
 function ARMode({ onNavigate, initialItemId }) {
-  const viewerRef = useRef(null);
+  const viewerRef = useRef(null); //O useRef permite que o React acesse diretamente as propriedades e os métodos disponibilizados pelo model-viewer
 
   // Inicia vazio quando nenhum item vem do catálogo.
   // Se o usuário escolheu "ambiente físico" no catálogo,
