@@ -53,7 +53,7 @@ function App() {
         item.editorScale,
       ],
 
-      color: item.defaultColor,
+      color: null,
     };
 
     setSceneItems((current) => [

@@ -11,5 +11,9 @@ export default defineConfig({
   // Veja as instruções no README para gerar certificados locais.
   server: {
     host: true,
+    allowedHosts: [
+      'sd0bdvx1-5173.brs.devtunnels.ms',
+      'sd0bdvx1-5175.brs.devtunnels.ms',
+    ],
   },
 })

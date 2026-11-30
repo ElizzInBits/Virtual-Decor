@@ -8,7 +8,6 @@ const furniture = [
     iosSrc: "/models/ios/vintage_brown_leather_chesterfield_sofa.usdz",
     description: "Sofá Vintage de dois lugares.",
     editorScale: 0.95,
-    defaultColor: "#c9b99a",
   },
   {
     id: 2,
@@ -18,7 +17,6 @@ const furniture = [
     iosSrc: "/models/ios/mesa_de_centro_quadrada_air_drio_agave_casa.usdz",
     description: "Mesa minimalista de madeira com tampo de vidro.",
     editorScale: 0.55,
-    defaultColor: "#aa805d",
   },
   {
     id: 3,
@@ -28,7 +26,6 @@ const furniture = [
     iosSrc: "/models/ios/poltrona_hexa_gamer_frisokar_agave_casa.usdz",
     description: "Cadeira Gamer confortável e moderna.",
     editorScale: 0.75,
-    defaultColor: "#899b86",
   },
   {
     id: 4,
@@ -37,8 +34,7 @@ const furniture = [
     model: "/models/estante_01.glb",
     iosSrc: "/models/ios/estante_01.usdz",
     description: "Estante para organização e decoração.",
-    editorScale: 0.75,
-    defaultColor: "#a17d5b",
+    editorScale: 1.60,
   },
   {
     id: 5,
@@ -48,7 +44,6 @@ const furniture = [
     iosSrc: "/models/ios/bankers_lamp_luminaria_de_mesa.usdz",
     description: "Luminária decorativa de mesa.",
     editorScale: 0.55,
-    defaultColor: "#d6c59c",
   },
 ];
 

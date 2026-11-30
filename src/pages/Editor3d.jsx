@@ -269,14 +269,14 @@ function Editor3D({
                 <input
                   id="furniture-color"
                   type="color"
-                  value={selectedItem.color}
+                  value={selectedItem.color ?? "#ffffff"}
                   onChange={(event) =>
-                    updateItem(selectedId, {
-                      color: event.target.value,
-                    })
+                    updateItem(selectedId, { color: event.target.value })
                   }
                 />
-
+                {selectedItem.color == null && (
+                  <small>Materiais originais do modelo</small>
+                )}
               </div>
 
               <div className="property-field">

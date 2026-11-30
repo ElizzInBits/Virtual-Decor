@@ -1,29 +1,29 @@
-
+//configura a cena 3D, Reponsável por construir e gerenciar a cena tridimensional
+//Ponto de integração do Room3D, FornitureInstance e Model3D
 import { Suspense } from "react";
+
 
 import { Canvas } from "@react-three/fiber";
 
-import {
-  OrbitControls,
-} from "@react-three/drei";
+import {OrbitControls} from "@react-three/drei";
 
 import Room3D from "./Room3D";
 import FurnitureInstance from "./FurnitureInstance";
 
 function Scene3D({
-  items,
-  selectedId,
-  setSelectedId,
-  transformMode,
-  onUpdateItem,
+  items, // Armazena os objetos inseridos na sala
+  selectedId,// Identificar o objeto selecionado
+  setSelectedId,// Altera o objeto selecionado
+  transformMode,//Definir o modo de transformação, Permite alterar a posição do móvel nos eixos X, Y e Z.
+  onUpdateItem,//Atualiza as informações de um objeto
 }) {
   return (
     <Canvas
       camera={{
         position: [10, 8, 11],
-        fov: 40,
+        fov: 40,  //Field of View
       }}
-      shadows
+      shadows //Habilita o sistema de sombras do renderizador
       dpr={[1, 1.5]}
       onPointerMissed={() => setSelectedId(null)}
     >
@@ -32,7 +32,7 @@ function Scene3D({
         args={["#edf0eb"]}
       />
 
-      {/* ILUMINAÇÃO */}
+      {/* ILUMINAÇÃO*/}
       <ambientLight intensity={1.2} />
 
       <directionalLight
@@ -64,8 +64,8 @@ function Scene3D({
       <OrbitControls
         makeDefault
         target={[0, 0.7, 0]}
-        minDistance={5}
-        maxDistance={18}
+        minDistance={2} 
+        maxDistance={15}
         maxPolarAngle={Math.PI / 2.05}
       />
 

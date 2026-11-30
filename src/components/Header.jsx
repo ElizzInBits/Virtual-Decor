@@ -1,4 +1,6 @@
-const navigation = [
+
+//Contrução do cabeçalho e controle de navegação das paginas
+const navigation = [ //Array de navegação
   { id: "home", label: "Início" },
   { id: "catalog", label: "Itens" },
   { id: "editor", label: "Ambiente 3D" },

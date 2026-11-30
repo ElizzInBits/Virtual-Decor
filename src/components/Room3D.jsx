@@ -1,4 +1,4 @@
-
+//Constroi a sala 3D
 function Room3D({ onClearSelection }) {
   return (
     <group>

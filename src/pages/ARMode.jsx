@@ -1,4 +1,4 @@
-
+//Reponsável por gerencioar a visualização tridimensional dos mover em AR
 import { useEffect, useRef, useState, useCallback } from "react";
 
 import furniture from "../data/furniture";
@@ -22,7 +22,7 @@ function ARMode({ onNavigate, initialItemId }) {
 
   const [viewerLoaded, setViewerLoaded] = useState(false);
 
-  // Novo: rastreia se o AR está disponível (atualizado assincronamente).
+  // rastreia se o AR está disponível (atualizado assincronamente).
   const [arAvailable, setArAvailable] = useState(false);
 
   const productCategories = [
@@ -96,7 +96,7 @@ function ARMode({ onNavigate, initialItemId }) {
       }
     };
 
-    // Novo: detectar quando a capacidade de AR muda dinamicamente.
+    // Detectar quando a capacidade de AR muda dinamicamente.
     const handleARTracking = () => {
       setArAvailable(!!viewer.canActivateAR);
     };
@@ -114,7 +114,7 @@ function ARMode({ onNavigate, initialItemId }) {
     };
   }, [selectedFurniture?.model]);
 
-  // Novo: resetar arAvailable quando trocar de modelo.
+  // Resetar arAvailable quando trocar de modelo.
   useEffect(() => {
     setArAvailable(false);
   }, [selectedId]);
@@ -128,7 +128,7 @@ function ARMode({ onNavigate, initialItemId }) {
       return;
     }
 
-    // Verificação atualizada: checar canActivateAR no momento exato do clique.
+    //checar canActivateAR no momento exato do clique.
     if (!viewer.canActivateAR) {
       // Diagnóstico detalhado para ajudar o usuário.
       const isHTTPS =
@@ -230,7 +230,7 @@ function ARMode({ onNavigate, initialItemId }) {
               interaction-prompt="auto"
               loading="eager"
             >
-              {/* Slot do botão AR padrão — oculto via CSS,
+              {/* Slot do botão AR padrão, oculto via CSS,
                   mas necessário para que o model-viewer registre
                   corretamente o pipeline de AR internamente. */}
               <button slot="ar-button" style={{ display: "none" }}>
